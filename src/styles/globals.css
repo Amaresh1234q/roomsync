@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* ========================================
+   RoomSync — Obsidian & Cream Editorial Theme
+   Inspired by Fernhollow (Antonio + Manrope, #000 + #f5efe2)
+   ======================================== */
+
+@theme {
+  /* ---- Color Palette ---- */
+  --color-dark-base: #000000;
+  --color-dark-card: #090908;
+  --color-dark-elevated: #121210;
+  --color-dark-border: rgba(245, 239, 226, 0.13);
+  --color-dark-hover: #171714;
+
+  --color-gold-primary: #f5efe2;
+  --color-gold-light: #faf6ed;
+  --color-gold-dark: #d8d0c1;
+  --color-gold-muted: #9b9486;
+  --color-gold-glow: rgba(245, 239, 226, 0.08);
+  --color-gold-border: rgba(245, 239, 226, 0.24);
+  --color-gold-bg: rgba(245, 239, 226, 0.06);
+
+  --color-text-primary: #f5efe2;
+  --color-text-secondary: rgba(245, 239, 226, 0.68);
+  --color-text-tertiary: rgba(245, 239, 226, 0.46);
+  --color-text-muted: rgba(245, 239, 226, 0.30);
+
+  --color-success: #7eb89a;
+  --color-error: #d97772;
+  --color-warning: #d4b078;
+  --color-info: #9cb4cc;
+
+  /* ---- Font Families ---- */
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-display: 'Antonio', 'Arial Narrow', sans-serif;
+
+  /* ---- Spacing ---- */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+
+  /* ---- Border Radius ---- */
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  /* ---- Animations ---- */
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+  --animate-slide-down: slide-down 0.4s ease-out forwards;
+  --animate-scale-in: scale-in 0.3s ease-out forwards;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+/* ---- Keyframes ---- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ========================================
+   Global Styles
+   ======================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 239, 226, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(245, 239, 226, 0.2);
+  border-radius: 99px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 239, 226, 0.35);
+}
+
+::selection {
+  background-color: #f5efe2;
+  color: #151510;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: #000000;
+  color: #f5efe2;
+}
+
+/* ---- Glass Effect Utility ---- */
+.glass {
+  background: rgba(9, 9, 8, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 239, 226, 0.12);
+}
+
+.glass-strong {
+  background: rgba(6, 6, 5, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(245, 239, 226, 0.14);
+}
+
+.glass-gold {
+  background: rgba(245, 239, 226, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 239, 226, 0.18);
+}
+
+/* ---- Cream Editorial Text ---- */
+.text-gold-gradient {
+  color: #f5efe2;
+}
+
+/* ---- Cream Pill Action Button ---- */
+.btn-gold-gradient {
+  background: #f5efe2;
+  color: #151510;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-gold-gradient:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ---- Subtle Architectural Card Hover ---- */
+.card-3d {
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 239, 226, 0.28);
+}
+
+/* ---- Ambient Background Orbs ---- */
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Page Transition Container ---- */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
